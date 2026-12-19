@@ -4,17 +4,21 @@ def shopping_cart() -> str | float :
     product_name = input("What did you get?")
     price= float(input("What is the price?"))
     quantity = int(input("How many did you get?"))
-    discount = float(input("What is your discount (0 - 1)?"))
+    discount = float(input("What is your discount (0 - 0.5)?"))
     sales_tax = 0.10
-    subtotal - price * quantity
-    total_tax = (price * quantity)* sales_tax
-    your_cost = total_tax * price + quantity
+    subtotal = price * quantity
 
-    if 0 <= discount <= .5 : 
-        discount_amount = total_tax + your_cost * discount
+    if 0 <= discount <= .5 :
+        discount_amount = subtotal * discount
+        discounted_price = subtotal - discount_amount
+        total_tax = discounted_price* sales_tax
+        your_cost = discounted_price + total_tax
+
         print(f"Customer: {name}")
         print(f"Product: {product_name}")
-        return your_cost - discount_amount
+        print(f"Total: {round(your_cost,2)}")
+        print("Have a nice day!")
+
     else:
-        return 'discount must between 0 and 1 for rounding purposes'
+        return 'discount must between 0 and 0.5 for rounding purposes'
 print(shopping_cart())

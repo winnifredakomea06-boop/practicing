@@ -1,0 +1,63 @@
+def calculate_gpa() -> str | float : 
+    """calculates the gpa of the students"""
+    num_courses = (int(input("How many courses are you taking?")))
+
+    courses=[]
+
+    total_credits = 0.0
+    total_points = 0.0
+
+    for i in range(num_courses):
+        course_name = input("What courses are you taking?")
+        credit_hours = float(input("How many credit hours is the course?"))
+        grade = input("What are your grades?")
+        grade_points = grade_to_points(grade)
+        course_points = quality_points(credit_hours, grade_points)
+        total_credits = total_credits + credit_hours 
+        total_points = total_points + course_points
+        courses.append([course_name, credit_hours, grade, course_points])
+
+    gpa = round((total_points)/(total_credits),3)
+    
+    for course in courses:
+        print(course)
+
+    print(f"Final GPA:{gpa}")
+        
+def quality_points(credit_hours: float, grade_to_points: float) -> float:
+    """multiplies grade points by credit hours"""
+    return round(grade_to_points * credit_hours,4)
+
+   
+def grade_to_points(grade: str) -> float:
+    """transforms the users grade into a number"""
+    if grade == "A":
+        return 4.0
+    elif grade == "A-":
+        return 3.7
+    elif grade == "B+":
+        return 3.3
+    elif grade == "B":
+        return 3.0
+    elif grade == "B-":
+        return 2.7
+    elif grade == "C+":
+        return 2.3
+    elif grade == "C":
+        return 2.0
+    elif grade == "C-":
+        return 1.7
+    elif grade == "D+":
+        return 1.3
+    elif grade == "D":
+        return 1.0
+    elif grade == "D-":
+        return 0.7
+    elif grade == "F":
+        return 0.0
+
+calculate_gpa()
+
+
+
+
