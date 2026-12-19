@@ -11,14 +11,17 @@ def shopping_cart() -> str | float :
     if 0 <= discount <= .5 :
         discount_amount = subtotal * discount
         discounted_price = subtotal - discount_amount
-        total_tax = discounted_price* sales_tax
+        total_tax = subtotal * sales_tax
         your_cost = discounted_price + total_tax
 
         print(f"Customer: {name}")
         print(f"Product: {product_name}")
+        print(f"Item Cost: {subtotal}")
+        print(f"Sales Tax: {round(total_tax), 2}")
         print(f"Total: {round(your_cost,2)}")
         print("Have a nice day!")
-
+    
     else:
         return 'discount must between 0 and 0.5 for rounding purposes'
-print(shopping_cart())
+
+shopping_cart()

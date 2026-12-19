@@ -20,40 +20,42 @@ def calculate_gpa() -> str | float :
     gpa = round((total_points)/(total_credits),3)
     
     for course in courses:
-        print(course)
+        print(f"{course[0]:<15}{course[1]:<10}{course[2]:<10}{course[3]:<15}") #heading on the courses
 
-    print(f"Final GPA:{gpa}")
+    print(f"Total credits:{total_credits}")
+    print(f"Total Points:{total_points}")
+    print(f"Final GPA:{gpa}") 
         
 def quality_points(credit_hours: float, grade_to_points: float) -> float:
     """multiplies grade points by credit hours"""
     return round(grade_to_points * credit_hours,4)
 
    
-def grade_to_points(grade: str) -> float:
+def grade_to_points(grade: str) -> float: #work on accepting lower case grades
     """transforms the users grade into a number"""
-    if grade == "A":
+    if grade == "A" or "a":
         return 4.0
-    elif grade == "A-":
+    elif grade == "A-" or "a-":
         return 3.7
-    elif grade == "B+":
+    elif grade == "B+" or "b+":
         return 3.3
-    elif grade == "B":
+    elif grade == "B" or "b":
         return 3.0
-    elif grade == "B-":
+    elif grade == "B-" or "b-":
         return 2.7
-    elif grade == "C+":
+    elif grade == "C+" or "c+":
         return 2.3
-    elif grade == "C":
+    elif grade == "C" or "c":
         return 2.0
-    elif grade == "C-":
+    elif grade == "C-" or "c-":
         return 1.7
-    elif grade == "D+":
+    elif grade == "D+" or "d+":
         return 1.3
-    elif grade == "D":
+    elif grade == "D" or "d":
         return 1.0
-    elif grade == "D-":
+    elif grade == "D-" or "d-":
         return 0.7
-    elif grade == "F":
+    elif grade == "F" or "f":
         return 0.0
 
 calculate_gpa()
